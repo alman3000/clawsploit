@@ -1,0 +1,13 @@
+# Target Hosts für ClaWSploit Vulnerability Scanning
+# Format: hostname:port oder IP:port
+# Eine Host pro Zeile
+# Kommentare mit # am Anfang der Zeile
+
+# Beispiele:
+# 192.168.1.100:80
+# 192.168.1.101:8080
+# 192.168.1.102:443
+# web.internal.company:80
+# 10.0.0.0/24
+
+# Füge hier deine Ziel-Hosts ein:

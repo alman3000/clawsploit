@@ -1,0 +1,41 @@
+[hand]
+name = "clawsploit"
+version = "1.0.0"
+description = "OpenFang hand für automatisierte CVE-Verarbeitung, verwundbare Container-Deployments, PoC-Generierung und Host-Scanning."
+author = "ClaWSploit"
+license = "MIT"
+tags = ["security", "vulnerability", "cve", "pentest", "openfang", "autonomous"]
+
+[schedule]
+enabled = false
+cron = ""
+
+[input]
+fields = [
+  { name = "target", type = "string", required = true, description = "Domain, IP oder CIDR-Range für den Test" },
+  { name = "mode", type = "string", required = false, default = "active", description = "passive | active (Standard: active)" },
+  { name = "cve_id", type = "string", required = false, description = "Optional: Fokussierte CVE-ID für die Analyse" }
+]
+
+[output]
+format = "markdown"
+path = "/results/{target}/{timestamp}"
+
+[tools]
+docker = true
+http = true
+
+[containers]
+clawsploit = "clawsploit"
+redis = "clawsploit-redis"
+
+[phases]
+cve_monitor = true
+docker_setup = true
+exploit_dev = true
+host_scan = true
+report = true
+
+[limits]
+max_runtime_minutes = 360
+parallel_containers = 2

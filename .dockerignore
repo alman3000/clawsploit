@@ -1,0 +1,17 @@
+.git
+.gitignore
+__pycache__
+*.pyc
+.pytest_cache
+.vscode
+.idea
+*.log
+venv/
+env/
+.env
+reports/
+exploits/
+logs/
+*.sqlite
+.DS_Store
+Thumbs.db

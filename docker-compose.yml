@@ -1,0 +1,43 @@
+version: '3.8'
+
+services:
+  # ClaWSploit API Server
+  clawsploit:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: clawsploit
+    command: api
+    ports:
+      - "8000:8000"
+    environment:
+      LOG_LEVEL: ${LOG_LEVEL:-INFO}
+      DOCKER_HOST: unix:///var/run/docker.sock
+    volumes:
+      - .:/app
+      - /var/run/docker.sock:/var/run/docker.sock
+      - ./logs:/app/logs
+      - ./reports:/app/reports
+      - ./exploits:/app/exploits
+    networks:
+      - clawsploit-network
+    restart: unless-stopped
+
+  # Optional: Redis für Task Caching
+  redis:
+    image: redis:7-alpine
+    container_name: clawsploit-redis
+    ports:
+      - "6379:6379"
+    volumes:
+      - redis_data:/data
+    networks:
+      - clawsploit-network
+    restart: unless-stopped
+
+networks:
+  clawsploit-network:
+    driver: bridge
+
+volumes:
+  redis_data:
